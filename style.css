@@ -1,0 +1,66 @@
+@font-face { font-family: 'Great Vibes'; src: url(fonts/great-vibes.woff2) format('woff2'); font-display: block; }
+@font-face { font-family: 'Londrina Solid'; src: url(fonts/londrina-solid.woff2) format('woff2'); font-display: block; }
+@font-face { font-family: 'Gochi Hand'; src: url(fonts/gochi-hand.woff2) format('woff2'); font-display: block; }
+
+:root {
+  --red: #b3223d; --red-deep: #8d1730; --cream: #fbf4e1; --ink: #3b2a26; --pine: #123a2f; --gold: #ffcf7a;
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; background: var(--pine); overscroll-behavior: none; }
+body { font: 400 20px/1.3 'Londrina Solid', sans-serif; color: var(--ink); -webkit-tap-highlight-color: transparent; }
+::selection { background: var(--red); color: var(--cream); }
+
+#scene { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; outline: 0; opacity: 0; transition: opacity .9s cubic-bezier(.16, 1, .3, 1); }
+.ready #scene { opacity: 1; }
+#layer { position: fixed !important; inset: 0; pointer-events: none; }
+
+/* The form lies on the 3D tag; main.js places it there. */
+#tag { width: 340px; padding: 0 34px; display: flex; flex-direction: column; opacity: 0; transition: opacity .3s; }
+body:not(.ready) > #tag { visibility: hidden; }
+.ready #tag { opacity: 1; }
+.ready #tag.gone { opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
+h1 { font-weight: 400; font-size: 44px; line-height: 1; text-align: center; color: var(--red); margin-bottom: 14px; white-space: nowrap; }
+h1 span { display: block; font: 35px/1 'Great Vibes', cursive; margin-top: 8px; transform: rotate(-3deg); }
+label { font-size: 20px; margin-bottom: 1px; }
+input {
+  font: 27px/1.2 'Gochi Hand', cursive; color: var(--ink); width: 100%; height: 46px; padding: 0 4px; margin-bottom: 14px;
+  background: none; border: 0; border-bottom: 2px dashed #8a6f5c; border-radius: 0; outline: 0; caret-color: var(--red);
+  -webkit-user-select: text; user-select: text;
+}
+input:focus { border-bottom: 2px solid var(--red); background: #f3e6c4; }
+#wrong { min-height: 30px; margin-top: -4px; font-size: 24px; line-height: 30px; text-align: center; color: var(--red); }
+button {
+  font: 400 23px/1 'Londrina Solid', sans-serif; color: var(--cream); background: var(--red); border: 0; border-radius: 3px;
+  min-height: 52px; padding: 0 22px; cursor: pointer; touch-action: manipulation;
+  box-shadow: 0 2px 3px rgb(0 0 0 / .28), 0 7px 14px -6px rgb(0 0 0 / .45);
+  transition: background .2s, transform .2s cubic-bezier(.16, 1, .3, 1), box-shadow .2s;
+}
+button:active { transform: translateY(2px); box-shadow: 0 1px 2px rgb(0 0 0 / .4); }
+button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+button[aria-busy=true] { cursor: progress; background: var(--red-deep); }
+@media (hover: hover) { button:hover { background: var(--red-deep); } }
+
+#controls {
+  position: fixed; inset: auto 0 0; display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 10px 14px;
+  padding: 12px 16px calc(18px + env(safe-area-inset-bottom)); pointer-events: none;
+}
+#controls[hidden] { display: none; }
+#controls > * { pointer-events: auto; animation: rise .5s cubic-bezier(.16, 1, .3, 1) backwards; }
+#controls button.plain { background: var(--cream); color: var(--ink); }
+#controls button:focus-visible { outline-color: var(--gold); }
+#controls p { flex: 0 0 100%; text-align: center; pointer-events: none; }
+#controls span { display: inline-block; padding: 6px 14px; background: #33242f; color: var(--cream); font-size: 20px; }
+@media (hover: hover) {
+  #controls button.plain:hover { background: #ecdcba; }
+}
+@media (max-width: 420px) { #controls button { font-size: 20px; padding: 0 15px; } }
+/* Phone held sideways: controls move beside the letter instead of over it. */
+@media (max-height: 480px) {
+  #controls { inset: 0 0 0 auto; flex-flow: column; align-items: stretch; padding: 12px calc(16px + env(safe-area-inset-right)) 12px 0; }
+  #controls p { flex: none; }
+}
+@keyframes rise { from { transform: translateY(16px); opacity: 0; } }
+
+.quiet { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: pre-wrap; }
+.notice { position: fixed; inset: 0; display: grid; place-content: center; padding: 24px; text-align: center; font-size: 24px; color: var(--cream); }
+@media (prefers-reduced-motion: reduce) { *, ::before { animation: none !important; transition-duration: .01s !important; } }

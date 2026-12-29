@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Palancas Miniwe</title>
+<meta name="description" content="A Christmas mailbox with a letter inside, just for you.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#123a2f">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="modulepreload" href="vendor/three.js">
+<link rel="preload" href="letters.json" as="fetch" crossorigin>
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<form id="tag" autocomplete="off">
+  <h1>Palancas Miniwe <span>from Gege</span></h1>
+  <label for="name">Your name</label>
+  <input id="name" name="name" required maxlength="60" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="next">
+  <label for="code">Your code</label>
+  <input id="code" name="code" required maxlength="80" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-describedby="wrong">
+  <p id="wrong" role="alert"></p>
+  <button>Open my mailbox</button>
+</form>
+
+<div id="controls" hidden></div>
+<p id="status" class="quiet" role="status"></p>
+<article id="reader" class="quiet" tabindex="-1" hidden></article>
+<noscript><p class="notice">This mailbox needs JavaScript. Please turn it on and reload.</p></noscript>
+<script type="module" src="main.js"></script>
+</body>
+</html>
